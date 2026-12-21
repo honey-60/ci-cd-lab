@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
-interface HealthResponse {
+type HealthResponse = {
   status: string
   message?: string
   timestamp?: string
 }
 
-interface ConfettiPiece {
+type ConfettiPiece = {
   id: number
   left: number
   delay: number
