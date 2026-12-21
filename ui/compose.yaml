@@ -1,0 +1,25 @@
+services:
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API: ${VITE_API:-/api}
+    restart: unless-stopped
+    expose:
+      - '3000'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/ || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - app_net
+
+networks:
+  app_net:
+    external: true
+    name: app_net

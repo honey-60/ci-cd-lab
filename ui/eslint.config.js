@@ -4,21 +4,21 @@ import pluginVue from 'eslint-plugin-vue'
 import eslintConfigPrettier from 'eslint-config-prettier'
 
 export default [
-    {
-        ignores: ['dist/**', 'coverage/**', 'node_modules/**'],
+  {
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**'],
+  },
+  js.configs.recommended,
+  ...pluginVue.configs['flat/recommended'],
+  {
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
     },
-    js.configs.recommended,
-    ...pluginVue.configs['flat/recommended'],
-    {
-        languageOptions: {
-            globals: {
-                ...globals.browser,
-                ...globals.node,
-            },
-        },
-        rules: {
-            'vue/multi-word-component-names': 'off',
-        },
+    rules: {
+      'vue/multi-word-component-names': 'off',
     },
-    eslintConfigPrettier,
+  },
+  eslintConfigPrettier,
 ]

@@ -2,14 +2,14 @@
 import { ref } from 'vue'
 
 const props = withDefaults(
-    defineProps<{
-      initialValue?: number
-      label?: string
-    }>(),
-    {
-      initialValue: 0,
-      label: 'Compteur',
-    }
+  defineProps<{
+    initialValue?: number
+    label?: string
+  }>(),
+  {
+    initialValue: 0,
+    label: 'Compteur',
+  }
 )
 
 const emit = defineEmits<{
@@ -26,7 +26,9 @@ function increment() {
 
 <template>
   <div class="counter">
-    <span>{{ label }} : <strong data-testid="count">{{ count }}</strong></span>
+    <span
+      >{{ label }} : <strong data-testid="count">{{ count }}</strong></span
+    >
     <button type="button" @click="increment">+1</button>
   </div>
 </template>

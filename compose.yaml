@@ -1,0 +1,4 @@
+include:
+  - ./infra/proxy/compose.yaml
+  - ./api/compose.yaml
+  - ./ui/compose.yaml
