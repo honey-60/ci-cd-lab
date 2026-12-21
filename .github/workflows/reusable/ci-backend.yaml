@@ -16,6 +16,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Backend
-        uses: ./.github/actions/setup-backend
+        uses: ./.github/workflows/actions/setup-back
         with:
           node-version: '22'
