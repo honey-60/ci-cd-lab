@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   validate-and-test:
-    name: Frontend (check & test)
+    name: Frontend CI
     runs-on: ubuntu-latest
 
     defaults:
@@ -56,7 +56,7 @@ jobs:
           if-no-files-found: error
 
   deploy-check:
-    name: Frontend artifact check
+    name: Frontend artifact
     runs-on: ubuntu-latest
     needs: [validate-and-test]
 
