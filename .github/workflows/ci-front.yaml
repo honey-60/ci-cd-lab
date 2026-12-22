@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - 'ui/**'
+      - '.github/workflows/*-front.yaml'
   push:
     branches: [dev]
     paths:
       - 'ui/**'
+      - '.github/workflows/*-front.yaml'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
@@ -24,10 +26,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -46,11 +48,12 @@ jobs:
         run: npm run build
 
       - name: Upload dist artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ui-dist
           path: ui/dist
           retention-days: 5
+          if-no-files-found: error
 
   deploy-check:
     name: Frontend artifact check
@@ -59,7 +62,7 @@ jobs:
 
     steps:
       - name: Download dist artifact
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: ui-dist
           path: ui/dist
